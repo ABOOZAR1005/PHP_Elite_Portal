@@ -38,14 +38,18 @@ def register_expert(request):
             profile.app_submitted = True
             profile.save()
 
-            # Send Welcome Email
-            send_mail(
-                'Welcome to PHP-Elite | Next Steps',
-                f'Hi {user.username},\n\nYour application is received. Please login to take your PHP MCQ Test and complete verification.\n\nRegards,\nAdmin',
-                settings.EMAIL_HOST_USER,
-                [user.email],
-                fail_silently=False,
-            )
+            # 📩 Send Welcome Email (Wrapped in safety block)
+            try:
+                send_mail(
+                    'Welcome to PHP-Elite | Next Steps',
+                    f'Hi {user.username},\n\nYour application is received. Please login to take your PHP MCQ Test and complete verification.\n\nRegards,\nAdmin',
+                    settings.EMAIL_HOST_USER,
+                    [user.email],
+                    fail_silently=True,
+                )
+            except Exception as e:
+                print(f"Expert Welcome Email Failed: {e}")
+
             return redirect('login') 
     else:
         form = ExpertRegistrationForm()
@@ -64,14 +68,19 @@ def register_recruiter(request):
             role='recruiter', 
             company_name=request.POST.get('company')
         )
-        # Send Recruiter Welcome Email
-        send_mail(
-            'Account Activated | PHP-Elite',
-            f'Hello {user.username},\n\nYour recruiter account for {profile.company_name} is now active. You can now search our vetted PHP talent pool.',
-            settings.EMAIL_HOST_USER,
-            [user.email],
-            fail_silently=False,
-        )
+
+        # 📩 Send Recruiter Welcome Email (Wrapped in safety block)
+        try:
+            send_mail(
+                'Account Activated | PHP-Elite',
+                f'Hello {user.username},\n\nYour recruiter account for {profile.company_name} is now active. You can now search our vetted PHP talent pool.',
+                settings.EMAIL_HOST_USER,
+                [user.email],
+                fail_silently=True,
+            )
+        except Exception as e:
+            print(f"Recruiter Welcome Email Failed: {e}")
+
         return redirect('login')
     return render(request, 'talents/register_recruiter.html')
 
@@ -113,14 +122,19 @@ def payment_success(request):
     profile.payment_done = True
     profile.save()
     
-    # 📩 Send Payment Confirmation Email
-    send_mail(
-        'Payment Successful | PHP-Elite Verification',
-        f'Hi {request.user.username},\n\nWe have received your verification fee of ₹500. Our admin team will now review your test score ({profile.test_score}/4) and profile for final verification.\n\nRegards,\nPHP-Elite Team',
-        settings.EMAIL_HOST_USER,
-        [request.user.email],
-        fail_silently=True,
-    )
+    # 📩 Send Payment Confirmation Email (Wrapped in safety block)
+    try:
+        send_mail(
+            'Payment Successful | PHP-Elite Verification',
+            f'Hi {request.user.username},\n\nWe have received your verification fee of ₹500. Our admin team will now review your test score ({profile.test_score}/4) and profile for final verification.\n\nRegards,\nPHP-Elite Team',
+            settings.EMAIL_HOST_USER,
+            [request.user.email],
+            fail_silently=True,  # This prevents the page from crashing if email fails
+        )
+    except Exception as e:
+        # This will show up in your Render Logs, but the user won't see an error
+        print(f"EMAIL ERROR: {e}")
+        
     return redirect('expert_dashboard')
 
 # 8. RECRUITER TALENT LIST + FILTERS
