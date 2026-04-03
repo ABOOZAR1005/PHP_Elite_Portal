@@ -38,7 +38,7 @@ def register_expert(request):
             profile.app_submitted = True
             profile.save()
 
-            # 📩 Send Welcome Email (Wrapped in safety block)
+            # 📩 Send Welcome Email (With Timeout Safety)
             try:
                 send_mail(
                     'Welcome to PHP-Elite | Next Steps',
@@ -46,6 +46,7 @@ def register_expert(request):
                     settings.EMAIL_HOST_USER,
                     [user.email],
                     fail_silently=True,
+                    timeout=5, # <--- ADDED THIS
                 )
             except Exception as e:
                 print(f"Expert Welcome Email Failed: {e}")
@@ -69,7 +70,7 @@ def register_recruiter(request):
             company_name=request.POST.get('company')
         )
 
-        # 📩 Send Recruiter Welcome Email (Wrapped in safety block)
+        # 📩 Send Recruiter Welcome Email (With Timeout Safety)
         try:
             send_mail(
                 'Account Activated | PHP-Elite',
@@ -77,6 +78,7 @@ def register_recruiter(request):
                 settings.EMAIL_HOST_USER,
                 [user.email],
                 fail_silently=True,
+                timeout=5, # <--- ADDED THIS
             )
         except Exception as e:
             print(f"Recruiter Welcome Email Failed: {e}")
@@ -122,17 +124,17 @@ def payment_success(request):
     profile.payment_done = True
     profile.save()
     
-    # 📩 Send Payment Confirmation Email (Wrapped in safety block)
+    # 📩 Send Payment Confirmation Email (With Timeout Safety)
     try:
         send_mail(
             'Payment Successful | PHP-Elite Verification',
             f'Hi {request.user.username},\n\nWe have received your verification fee of ₹500. Our admin team will now review your test score ({profile.test_score}/4) and profile for final verification.\n\nRegards,\nPHP-Elite Team',
             settings.EMAIL_HOST_USER,
             [request.user.email],
-            fail_silently=True,  # This prevents the page from crashing if email fails
+            fail_silently=True,
+            timeout=5, # <--- ADDED THIS
         )
     except Exception as e:
-        # This will show up in your Render Logs, but the user won't see an error
         print(f"EMAIL ERROR: {e}")
         
     return redirect('expert_dashboard')

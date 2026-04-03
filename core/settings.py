@@ -85,6 +85,7 @@ EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'shaikaboozar1005@gmail.com' # Updated with your likely email
 EMAIL_HOST_PASSWORD = 'ymkacvqprkfhsupe'      # Your App Password
 DEFAULT_FROM_EMAIL = f"PHP-Elite Portal <{EMAIL_HOST_USER}>"
+EMAIL_TIMEOUT = 5
 
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
