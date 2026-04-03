@@ -1,0 +1,52 @@
+{% extends 'talents/base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white p-4">
+                    <div class="d-flex align-items-center">
+                        <div class="rounded-circle bg-white text-primary text-center me-3" style="width: 60px; height: 60px; line-height: 60px; font-size: 1.5rem; font-weight: bold;">
+                            {{ expert.user.username|make_list|first|upper }}
+                        </div>
+                        <div>
+                            <h2 class="mb-0">{{ expert.full_name }}</h2>
+                            <span>{{ expert.location }} | Verified Professional 👑</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row mb-4">
+                        <div class="col-6">
+                            <p class="text-muted mb-1">Framework</p>
+                            <h5 class="fw-bold text-uppercase">{{ expert.framework }}</h5>
+                        </div>
+                        <div class="col-6 text-end">
+                            <p class="text-muted mb-1">Assessment Score</p>
+                            <h5 class="fw-bold">{{ expert.test_score }} / 4</h5>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <h5 class="fw-bold mb-3">Contact Information</h5>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <strong>Email:</strong> {{ expert.user.email }}
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <strong>Mobile:</strong> {{ expert.mobile }}
+                        </li>
+                    </ul>
+
+                    <div class="d-grid gap-2">
+                        <a href="{{ expert.github_url }}" target="_blank" class="btn btn-dark">View GitHub Profile</a>
+                        <a href="{{ expert.linkedin_url }}" target="_blank" class="btn btn-primary" style="background-color: #0077b5;">View LinkedIn Profile</a>
+                        <a href="{% url 'talent_list' %}" class="btn btn-link text-muted">Back to Talent List</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

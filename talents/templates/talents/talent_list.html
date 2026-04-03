@@ -1,0 +1,47 @@
+{% extends 'talents/base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="card p-3 mb-4">
+            <h5>🔍 Filters</h5>
+            <form method="get" action="{% url 'talent_list' %}">
+                <div class="mb-3">
+                    <label>Location</label>
+                    <input type="text" name="location" class="form-control" placeholder="e.g. Hyderabad">
+                </div>
+                <div class="mb-3">
+                    <label>Framework</label>
+                    <input type="text" name="framework" class="form-control" placeholder="e.g. Laravel">
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Apply Filter</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <h3 class="mb-4">Verified PHP Experts</h3>
+        <div class="row">
+            {% for talent in talents %}
+            <div class="col-md-6 mb-4">
+                <div class="card p-3">
+                    <div class="d-flex justify-content-between">
+                        <h5 class="fw-bold">{{ talent.full_name }}</h5>
+                        <span class="badge bg-success">Verified Professional 👑</span>
+                    </div>
+                    <p class="text-muted mb-1">{{ talent.location }} | {{ talent.framework }}</p>
+                    <p class="small text-truncate">{{ talent.experience_years }} years experience</p>
+                    <hr>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'expert_detail' talent.pk %}" class="btn btn-outline-primary w-100 mb-2">View Full Details</a>
+                        <a href="{{ talent.github_url }}" target="_blank" class="btn btn-dark btn-sm">View GitHub</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <p class="text-muted">No verified experts found yet. Check back soon!</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
